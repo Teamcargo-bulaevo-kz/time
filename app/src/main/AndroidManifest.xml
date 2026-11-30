@@ -31,5 +31,19 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Frend Connect: голосовые команды этого приложения для ассистента Frend -->
+        <activity
+            android:name=".FrendConnectActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="com.frend.action.COMMAND" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+            <meta-data android:name="com.frend.capabilities" android:value='[{"command":"open","title":"Открыть «Аудит»","ui":true,"phrases":["открой аудит","открой аудит телефона"]},{"command":"scan","title":"Проверить защищённость телефона","ui":true,"phrases":["проверь защищенность телефона","запусти аудит","проверь безопасность телефона","просканируй телефон на уязвимости","сделай аудит телефона"]}]' />
+            <meta-data android:name="com.frend.about" android:value="Аудит — проверка защищённости Android-телефона: настройки безопасности и установленные приложения; отчёт остаётся на телефоне." />
+        </activity>
     </application>
 </manifest>
